@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA MART | Online Shopping</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+    color:#222;
+    transition:.3s;
+}
+
+body.dark{
+    background:#151522;
+    color:white;
+}
+
+header{
+    background:#17172b;
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    color:#00e0b8;
+}
+
+.search{
+    display:flex;
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.search input{
+    border:none;
+    padding:12px;
+    width:220px;
+    outline:none;
+}
+
+.search button{
+    background:#00c9a7;
+    border:none;
+    padding:12px 18px;
+    cursor:pointer;
+}
+
+.nav button{
+    background:none;
+    border:none;
+    color:white;
+    font-size:15px;
+    margin-left:12px;
+    cursor:pointer;
+}
+
+.hero{
+    margin:25px 6%;
+    padding:55px 35px;
+    border-radius:20px;
+    background:linear-gradient(120deg,#191936,#4336a8,#00bfa5);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:17px;
+    margin-bottom:22px;
+}
+
+.hero button{
+    background:#00e0b8;
+    border:0;
+    padding:13px 25px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hero-icon{
+    font-size:110px;
+}
+
+.section{
+    padding:20px 6%;
+}
+
+.section h2{
+    margin-bottom:20px;
+}
+
+.categories{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.cat{
+    padding:13px 22px;
+    background:white;
+    border-radius:12px;
+    cursor:pointer;
+    border:1px solid #ddd;
+    transition:.3s;
+}
+
+.cat:hover,.cat.active{
+    background:#00c9a7;
+    color:white;
+}
+
+body.dark .cat,
+body.dark .product,
+body.dark .cart-box{
+    background:#242438;
+    color:white;
+    border-color:#444;
+}
+
+.filters{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:25px 0;
+}
+
+select{
+    padding:11px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    cursor:pointer;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+}
+
+.product{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 4px 15px #00000012;
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-7px);
+}
+
+.product img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    background:#eee;
+    cursor:pointer;
+}
+
+.product-info{
+    padding:16px;
+}
+
+.product-info h3{
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    color:#00a98c;
+    margin:10px 0;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:gray;
+    font-size:14px;
+}
+
+.rating{
+    color:#f5a623;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+}
+
+.actions button{
+    border:0;
+    padding:10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.add{
+    background:#00c9a7;
+    color:white;
+    flex:1;
+}
+
+.wish{
+    background:#ffe5eb;
+    color:#e63965;
+    font-size:18px;
+}
+
+.badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:#ff5a5f;
+    color:white;
+    padding:6px 10px;
+    border-radius:5px;
+    font-size:12px;
+}
+
+.cart-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin:25px 6%;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid #ddd;
+    gap:10px;
+}
+
+.cart-item button{
+    padding:6px 10px;
+    cursor:pointer;
+}
+
+.checkout{
+    background:#00b894;
+    color:white;
+    padding:12px 25px;
+    border:0;
+    border-radius:8px;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+footer{
+    background:#17172b;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:20px;
+    background:#17172b;
+    color:white;
+    padding:15px 22px;
+    border-radius:10px;
+    display:none;
+    z-index:100;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000a;
+    justify-content:center;
+    align-items:center;
+    z-index:99;
+    padding:15px;
+}
+
+.modal-content{
+    background:white;
+    color:#222;
+    padding:25px;
+    border-radius:15px;
+    width:350px;
+    max-width:100%;
+}
+
+.modal-content img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-size:22px;
+}
+
+@media(max-width:600px){
+    header{
+        justify-content:center;
+    }
+    .hero h1{
+        font-size:30px;
+    }
+    .search input{
+        width:170px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NOVA MART ✦</div>
+
+    <div class="search">
+        <input type="text" id="search"
+        placeholder="Search products..."
+        oninput="showProducts()">
+        <button onclick="showProducts()">🔍</button>
+    </div>
+
+    <div class="nav">
+        <button onclick="showWishlist()">❤️ Wishlist</button>
+        <button onclick="scrollCart()">🛒 Cart (<span id="count">0</span>)</button>
+        <button onclick="toggleDark()">🌙</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Discover Your Style.</h1>
+        <p>Explore amazing products at amazing prices.</p>
+        <button onclick="document.getElementById('shop').scrollIntoView()">
+            SHOP NOW →
+        </button>
+    </div>
+    <div class="hero-icon">🛍️</div>
+</section>
+
+<section class="section">
+    <h2>Explore Categories</h2>
+    <div class="categories">
+        <button class="cat active" onclick="setCategory('All',this)">All</button>
+        <button class="cat" onclick="setCategory('Fashion',this)">👕 Fashion</button>
+        <button class="cat" onclick="setCategory('Electronics',this)">📱 Electronics</button>
+        <button class="cat" onclick="setCategory('Shoes',this)">👟 Shoes</button>
+        <button class="cat" onclick="setCategory('Accessories',this)">⌚ Accessories</button>
+    </div>
+</section>
+
+<section class="section" id="shop">
+    <div class="filters">
+        <h2 id="heading">🔥 Trending Products</h2>
+
+        <select id="sort" onchange="showProducts()">
+            <option value="default">Sort Products</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+    </div>
+
+    <div class="products" id="products"></div>
+</section>
+
+<section class="cart-box" id="cart">
+    <h2>🛒 Your Shopping Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+
+    <h3 style="margin-top:20px">
+        Total: ₹<span id="total">0</span>
+    </h3>
+
+    <div style="margin-top:15px">
+        <input id="coupon" placeholder="Enter coupon code"
+        style="padding:10px;width:190px">
+
+        <button onclick="applyCoupon()"
+        style="padding:11px;background:#00c9a7;border:0;cursor:pointer">
+        Apply Coupon
+        </button>
+    </div>
+
+    <h3 style="margin-top:12px">
+        Final Amount: ₹<span id="final">0</span>
+    </h3>
+
+    <button class="checkout" onclick="checkout()">
+        Proceed to Checkout →
+    </button>
+</section>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">✖</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+    <h2>NOVA MART ✦</h2>
+    <p>Shop Smart. Live Better.</p>
+    <p style="margin-top:12px">© 2026 NOVA MART | All Rights Reserved</p>
+</footer>
+
+<script>
+
+const products = [
+{
+ id:1,name:"Premium Headphones",category:"Electronics",
+ price:1499,old:2499,rating:4.8,
+ image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30d?w=500"
+},
+{
+ id:2,name:"Smart Watch",category:"Electronics",
+ price:1999,old:2999,rating:4.6,
+ image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+},
+{
+ id:3,name:"Stylish Sneakers",category:"Shoes",
+ price:1299,old:1999,rating:4.7,
+ image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+},
+{
+ id:4,name:"Classic T-Shirt",category:"Fashion",
+ price:499,old:799,rating:4.5,
+ image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+},
+{
+ id:5,name:"Luxury Sunglasses",category:"Accessories",
+ price:899,old:1499,rating:4.4,
+ image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+},
+{
+ id:6,name:"Modern Backpack",category:"Accessories",
+ price:1099,old:1799,rating:4.8,
+ image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+},
+{
+ id:7,name:"Running Shoes",category:"Shoes",
+ price:1599,old:2499,rating:4.9,
+ image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500"
+},
+{
+ id:8,name:"Denim Jacket",category:"Fashion",
+ price:1799,old:2499,rating:4.6,
+ image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"
+}
+];
+
+let cart = JSON.parse(localStorage.getItem("novaCart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("novaWish")) || [];
+let category = "All";
+let wishMode = false;
+let discount = 0;
+
+function save(){
+ localStorage.setItem("novaCart",JSON.stringify(cart));
+ localStorage.setItem("novaWish",JSON.stringify(wishlist));
+}
+
+function notify(msg){
+ let t=document.getElementById("toast");
+ t.innerText=msg;
+ t.style.display="block";
+ setTimeout(()=>t.style.display="none",2000);
+}
+
+function showProducts(){
+
+ let search=document.getElementById("search").value.toLowerCase();
+ let sort=document.getElementById("sort").value;
+
+ let list=products.filter(p=>
+ (category==="All"||p.category===category)&&
+ (p.name.toLowerCase().includes(search)||
+ p.category.toLowerCase().includes(search))
+ );
+
+ if(wishMode){
+ list=list.filter(p=>wishlist.includes(p.id));
+ }
+
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+
+ document.getElementById("heading").innerText=
+ wishMode?"❤️ My Wishlist":"🔥 Trending Products";
+
+ document.getElementById("products").innerHTML=
+ list.map(p=>`
+ <div class="product">
+
+ <span class="badge">SPECIAL DEAL</span>
+
+ <img src="${p.image}" onclick="quickView(${p.id})">
+
+ <div class="product-info">
+ <h3>${p.name}</h3>
+ <div class="rating">⭐ ${p.rating}/5</div>
+
+ <div class="price">
+ ₹${p.price}
+ <span class="old-price">₹${p.old}</span>
+ </div>
+
+ <div class="actions">
+ <button class="add" onclick="addCart(${p.id})">
+ Add to Cart
+ </button>
+
+ <button class="wish"
+ onclick="toggleWish(${p.id})">
+ ${wishlist.includes(p.id)?"❤️":"♡"}
+ </button>
+ </div>
+
+ <button onclick="quickView(${p.id})"
+ style="margin-top:10px;width:100%;padding:9px;cursor:pointer">
+ 👀 Quick View
+ </button>
+ </div>
+ </div>
+ `).join("")||"<h3>No Products Found!</h3>";
+}
+
+function setCategory(c,btn){
+ category=c;
+ wishMode=false;
+
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+
+ showProducts();
+}
+
+function addCart(id){
+ let item=cart.find(p=>p.id===id);
+
+ if(item)item.qty++;
+ else cart.push({id:id,qty:1});
+
+ save();
+ updateCart();
+ notify("Product Added Successfully! 🛒");
+}
+
+function toggleWish(id){
+ if(wishlist.includes(id)){
+ wishlist=wishlist.filter(x=>x!==id);
+ notify("Removed from Wishlist");
+ }else{
+ wishlist.push(id);
+ notify("Added to Wishlist ❤️");
+ }
+
+ save();
+ showProducts();
+}
+
+function showWishlist(){
+ wishMode=true;
+ category="All";
+ showProducts();
+ document.getElementById("shop").scrollIntoView();
+}
+
+function updateCart(){
+
+ let count=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("count").innerText=count;
+
+ let html="";
+ let total=0;
+
+ cart.forEach(item=>{
+ let p=products.find(x=>x.id===item.id);
+ if(!p)return;
+
+ total+=p.price*item.qty;
+
+ html+=`
+ <div class="cart-item">
+ <div>
+ <b>${p.name}</b><br>
+ ₹${p.price}
+ </div>
+
+ <div>
+ <button onclick="changeQty(${p.id},-1)">−</button>
+ ${item.qty}
+ <button onclick="changeQty(${p.id},1)">+</button>
+ <button onclick="removeItem(${p.id})">🗑️</button>
+ </div>
+ </div>`;
+ });
+
+ document.getElementById("cartItems").innerHTML=
+ html||"Your cart is empty.";
+
+ document.getElementById("total").innerText=total;
+ document.getElementById("final").innerText=
+ Math.max(0,total-discount);
+}
+
+function changeQty(id,n){
+ let item=cart.find(p=>p.id===id);
+ if(!item)return;
+
+ item.qty+=n;
+ if(item.qty<=0){
+ cart=cart.filter(p=>p.id!==id);
+ }
+
+ discount=0;
+ save();
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ discount=0;
+ save();
+ updateCart();
+ notify("Product Removed");
+}
+
+function applyCoupon(){
+
+ let code=document.getElementById("coupon").value.toUpperCase();
+ let total=cart.reduce((s,item)=>{
+ let p=products.find(x=>x.id===item.id);
+ return s+(p?p.price*item.qty:0);
+ },0);
+
+ if(code==="NOVA10" && total>0){
+ discount=Math.round(total*.10);
+ notify("10% Discount Applied! 🎉");
+ }else{
+ discount=0;
+ notify("Invalid Coupon Code!");
+ }
+
+ updateCart();
+}
+
+function quickView(id){
+ let p=products.find(x=>x.id===id);
+
+ document.getElementById("modalBody").innerHTML=`
+ <img src="${p.image}">
+ <h2 style="margin-top:15px">${p.name}</h2>
+ <p style="margin:10px 0">Category: ${p.category}</p>
+ <h2 style="color:#00a98c">₹${p.price}</h2>
+ <p>⭐ ${p.rating}/5 Customer Rating</p>
+ <button class="checkout" onclick="addCart(${p.id});closeModal()">
+ Add To Cart
+ </button>`;
+
+ document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("novaDark",
+ document.body.classList.contains("dark"));
+}
+
+function scrollCart(){
+ document.getElementById("cart").scrollIntoView({
+ behavior:"smooth"
+ });
+}
+
+function checkout(){
+ if(cart.length===0){
+ notify("Your Cart Is Empty!");
+ return;
+ }
+
+ alert("Demo Website: Checkout feature requires a payment and order backend.");
+}
+
+if(localStorage.getItem("novaDark")==="true"){
+ document.body.classList.add("dark");
+}
+
+showProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
